@@ -3093,6 +3093,8 @@
           ".stamp.due{border-color:#dc2626;color:#dc2626}" +
           ".noprint{margin:18px 0 0;text-align:center}" +
           "button{font-family:inherit;padding:10px 20px;border-radius:8px;border:none;background:#ffd21e;color:#201800;font-weight:700;font-size:14px;cursor:pointer}" +
+          "button.secondary{margin-left:8px;background:#fff;border:1px solid #aab2bd;color:#353e49}" +
+          ".invoice-actions{display:flex;justify-content:center;gap:8px}" +
           "@media print{.noprint{display:none}}";
         w.document.write(
           '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Factura ' +
@@ -3101,8 +3103,10 @@
             css +
             "</style></head><body>" +
             invoiceHTML(f) +
-            '<div class="noprint"><button onclick="window.print()">Descargar como PDF</button>' +
-            '<div class="muted" style="margin-top:8px">En el diálogo, selecciona “Guardar como PDF”.</div></div></bo' +
+            '<div class="noprint"><div class="invoice-actions">' +
+            '<button type="button" onclick="window.print()">Descargar como PDF</button>' +
+            '<button type="button" class="secondary" onclick="window.print()">Imprimir</button>' +
+            '</div><div class="muted" style="margin-top:8px">Para guardar: selecciona “Guardar como PDF” en el cuadro de impresión.</div></div></bo' +
               'dy></html>',
         );
         w.document.close();
@@ -3124,8 +3128,11 @@
             '<div class="modal-b" style="background:#0a1220">' +
             invoiceHTML(f) +
             "</div>" +
-            '<div class="modal-f"><button class="btn-sm" onclick="closeModal()">Cerrar</button><button class="btn-sm accent" id="ivDl">⭳ Descargar como PDF</button></div></div>',
+            '<div class="modal-f"><button class="btn-sm" onclick="closeModal()">Cerrar</button><button class="btn-sm" id="ivPrint">⌑ Imprimir</button><button class="btn-sm accent" id="ivDl">⭳ Descargar como PDF</button></div></div>',
         );
+        c.querySelector("#ivPrint").onclick = function () {
+          printInvoice(f);
+        };
         c.querySelector("#ivDl").onclick = function () {
           printInvoice(f);
         };
